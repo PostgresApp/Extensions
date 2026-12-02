@@ -5,6 +5,7 @@ set -e
 EXTENSION_NAME=pldebugger
 EXTENSION_REPO_URL=https://github.com/EnterpriseDB/pldebugger
 EXTENSION_VERSION=1.11 # https://github.com/EnterpriseDB/pldebugger/releases
+EXTENSION_BUILD= #use '+n' if a extension versison is re-released
 PG_MAJOR_VERSION=19
 PREFIX=/Applications/Postgres.app/Contents/Versions/$PG_MAJOR_VERSION
 DESTDIR=$PWD/Build
@@ -42,6 +43,7 @@ do
 	sed -e "s|@EXTENSION_NAME@|${EXTENSION_NAME}|g" \
 		-e "s|@EXTENSION_REPO_URL@|${EXTENSION_REPO_URL}|g" \
 		-e "s|@EXTENSION_VERSION@|${EXTENSION_VERSION}|g" \
+		-e "s|@EXTENSION_BUILD@|${EXTENSION_BUILD}|g" \
 		-e "s|@PG_MAJOR_VERSION@|${PG_MAJOR_VERSION}|g" \
 		-e "s|@PG_VERSION@|${PG_VERSION}|g" \
 		-e "s|@BUILD_TIMESTAMP@|${BUILD_TIMESTAMP}|g" \
@@ -51,9 +53,9 @@ done
 
 grep -q '^## Licence' Build/$EXTENSION_NAME-$EXTENSION_VERSION/README-$EXTENSION_NAME.md || { echo "Licence section not found"; exit 1; }
 sed -n '/^## Licence/,/^## /p' Build/$EXTENSION_NAME-$EXTENSION_VERSION/README-$EXTENSION_NAME.md | sed '$d' >Build/Resources/license.txt
-pkgbuild --root "$INSTALL_ROOT" --install-location /Library/Application\ Support/Postgres/Extensions/$PG_MAJOR_VERSION/$EXTENSION_NAME --identifier com.postgresapp.extension.$PG_MAJOR_VERSION.$EXTENSION_NAME --sign "Developer ID Installer" --scripts Scripts $EXTENSION_NAME-$PG_MAJOR_VERSION.pkg
-productbuild --distribution Build/distribution.xml --resources Build/Resources --sign "Developer ID Installer" $EXTENSION_NAME-pg$PG_MAJOR_VERSION-$EXTENSION_VERSION.pkg
 cp Build/Resources/license.txt Build/readme.txt "$INSTALL_ROOT"
+pkgbuild --root "$INSTALL_ROOT" --install-location /Library/Application\ Support/Postgres/Extensions/$PG_MAJOR_VERSION/$EXTENSION_NAME --identifier com.postgresapp.extension.$PG_MAJOR_VERSION.$EXTENSION_NAME$EXTENSION_BUILD --sign "Developer ID Installer" --scripts Scripts $EXTENSION_NAME-$PG_MAJOR_VERSION.pkg
+productbuild --distribution Build/distribution.xml --resources Build/Resources --sign "Developer ID Installer" $EXTENSION_NAME-pg$PG_MAJOR_VERSION-$EXTENSION_VERSION$EXTENSION_BUILD.pkg
 rm $EXTENSION_NAME-$PG_MAJOR_VERSION.pkg
 
 # Notarize installer package
@@ -61,8 +63,8 @@ echo
 echo 
 echo "Notarizing package..."
 echo
-xcrun notarytool submit $EXTENSION_NAME-pg$PG_MAJOR_VERSION-$EXTENSION_VERSION.pkg --keychain-profile postgresapp --wait
-xcrun stapler staple $EXTENSION_NAME-pg$PG_MAJOR_VERSION-$EXTENSION_VERSION.pkg
+xcrun notarytool submit $EXTENSION_NAME-pg$PG_MAJOR_VERSION-$EXTENSION_VERSION$EXTENSION_BUILD.pkg --keychain-profile postgresapp --wait
+xcrun stapler staple $EXTENSION_NAME-pg$PG_MAJOR_VERSION-$EXTENSION_VERSION$EXTENSION_BUILD.pkg
 
 echo
 echo

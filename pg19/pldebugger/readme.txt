@@ -3,7 +3,7 @@ Source: https://postgresapp.com/extensions/
 
 Extension Name: @EXTENSION_NAME@
 Repository: @EXTENSION_REPO_URL@
-Version: @EXTENSION_VERSION@
+Version: @EXTENSION_VERSION@@EXTENSION_BUILD@
 For PostgreSQL: @PG_MAJOR_VERSION@
 
 Build Timestamp: @BUILD_TIMESTAMP@

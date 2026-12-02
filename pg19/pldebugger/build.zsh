@@ -53,7 +53,7 @@ grep -q '^## Licence' Build/$EXTENSION_NAME-$EXTENSION_VERSION/README-$EXTENSION
 sed -n '/^## Licence/,/^## /p' Build/$EXTENSION_NAME-$EXTENSION_VERSION/README-$EXTENSION_NAME.md | sed '$d' >Build/Resources/license.txt
 pkgbuild --root "$INSTALL_ROOT" --install-location /Library/Application\ Support/Postgres/Extensions/$PG_MAJOR_VERSION/$EXTENSION_NAME --identifier com.postgresapp.extension.$PG_MAJOR_VERSION.$EXTENSION_NAME --sign "Developer ID Installer" --scripts Scripts $EXTENSION_NAME-$PG_MAJOR_VERSION.pkg
 productbuild --distribution Build/distribution.xml --resources Build/Resources --sign "Developer ID Installer" $EXTENSION_NAME-pg$PG_MAJOR_VERSION-$EXTENSION_VERSION.pkg
-cp Build/readme.txt "$INSTALL_ROOT"
+cp Build/Resources/license.txt Build/readme.txt "$INSTALL_ROOT"
 rm $EXTENSION_NAME-$PG_MAJOR_VERSION.pkg
 
 # Notarize installer package

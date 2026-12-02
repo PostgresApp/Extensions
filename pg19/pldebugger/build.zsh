@@ -4,7 +4,7 @@ set -e
 
 EXTENSION_NAME=pldebugger
 EXTENSION_REPO_URL=https://github.com/EnterpriseDB/pldebugger
-EXTENSION_VERSION=1.10 # https://github.com/EnterpriseDB/pldebugger/releases
+EXTENSION_VERSION=1.11 # https://github.com/EnterpriseDB/pldebugger/releases
 PG_MAJOR_VERSION=19
 PREFIX=/Applications/Postgres.app/Contents/Versions/$PG_MAJOR_VERSION
 DESTDIR=$PWD/Build
@@ -17,14 +17,6 @@ echo "Downloading Extension Sources..."
 echo
 mkdir -p Build
 curl -L $EXTENSION_REPO_URL/archive/refs/tags/v$EXTENSION_VERSION.tar.gz | tar x --cd Build
-
-# patch for pg19 compatibility https://github.com/EnterpriseDB/pldebugger/pull/36 & 37
-echo
-echo 
-echo "Patching Extension..."
-echo
-patch -b -d Build/$EXTENSION_NAME-$EXTENSION_VERSION -p1 <Patches/pldebugger-pg19-lwlock.patch
-patch -b -d Build/$EXTENSION_NAME-$EXTENSION_VERSION -p1 <Patches/pldebugger-pg19-shmeminithash.patch
 
 # build and install the extension
 echo

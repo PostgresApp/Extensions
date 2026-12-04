@@ -34,6 +34,7 @@ for file in Resources/*.html distribution.xml
 do
 	sed -e "s|@EXTENSION_VERSION@|${EXTENSION_VERSION}|g" -e "s|@PG_MAJOR_VERSION@|${PG_MAJOR_VERSION}|g" $file > Build/$file
 done
+cp Build/pgsql-http-$EXTENSION_VERSION/LICENSE.md Build/Resources/license.txt
 pkgbuild --root Build$PREFIX --install-location /Library/Application\ Support/Postgres/Extensions/$PG_MAJOR_VERSION/http --identifier com.postgresapp.extension.$PG_MAJOR_VERSION.http --sign "Developer ID Installer" --scripts Scripts http-$PG_MAJOR_VERSION.pkg
 productbuild --distribution Build/distribution.xml --resources Build/Resources --sign "Developer ID Installer" http-pg$PG_MAJOR_VERSION-$EXTENSION_VERSION.pkg
 rm http-$PG_MAJOR_VERSION.pkg

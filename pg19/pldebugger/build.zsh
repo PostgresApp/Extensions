@@ -11,7 +11,7 @@ PREFIX=/Applications/Postgres.app/Contents/Versions/$PG_MAJOR_VERSION
 DESTDIR=$PWD/Build
 INSTALL_ROOT=$PWD/Build/$PREFIX
 BUILD_TIMESTAMP=$(date  +"%Y-%m-%d %H:%M:%S")
-SDK_VERSION=$(readlink $(xcode-select -p)/SDKs/MacOSX.sdk)
+SDK_VERSION=$(xcrun --sdk macosx --show-sdk-version)
 PG_VERSION=$($PREFIX/bin/pg_config --version)
 
 # download and extract extension to address_standardizer-$EXTENSION_VERSION
